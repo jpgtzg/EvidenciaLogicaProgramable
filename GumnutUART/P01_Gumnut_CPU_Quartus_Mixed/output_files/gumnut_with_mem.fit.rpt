@@ -1,5 +1,5 @@
 Fitter report for gumnut_with_mem
-Sun Apr 26 18:25:17 2026
+Sun Apr 26 18:56:45 2026
 Quartus Prime Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
 
 
@@ -70,7 +70,7 @@ on the Quartus Prime software download page.
 +--------------------------------------------------------------------------------------+
 ; Fitter Summary                                                                       ;
 +------------------------------------+-------------------------------------------------+
-; Fitter Status                      ; Successful - Sun Apr 26 18:25:17 2026           ;
+; Fitter Status                      ; Successful - Sun Apr 26 18:56:45 2026           ;
 ; Quartus Prime Version              ; 25.1std.0 Build 1129 10/21/2025 SC Lite Edition ;
 ; Revision Name                      ; gumnut_with_mem                                 ;
 ; Top-level Entity Name              ; control_gumnut                                  ;
@@ -156,12 +156,12 @@ on the Quartus Prime software download page.
 ; Number detected on machine ; 24          ;
 ; Maximum allowed            ; 16          ;
 ;                            ;             ;
-; Average used               ; 1.83        ;
+; Average used               ; 1.82        ;
 ; Maximum used               ; 16          ;
 ;                            ;             ;
 ; Usage by Processor         ; % Time Used ;
 ;     Processor 1            ; 100.0%      ;
-;     Processor 2            ;   6.1%      ;
+;     Processor 2            ;   6.0%      ;
 ;     Processor 3            ;   6.0%      ;
 ;     Processor 4            ;   5.9%      ;
 ;     Processor 5            ;   5.9%      ;
@@ -275,7 +275,7 @@ on the Quartus Prime software download page.
 +--------------+
 ; Pin-Out File ;
 +--------------+
-The pin-out file can be found in /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/output_files/gumnut_with_mem.pin.
+The pin-out file can be found in /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/output_files/gumnut_with_mem.pin.
 
 
 +----------------------------------------------------------------------+
@@ -2096,7 +2096,7 @@ Info (332144): No user constrained base clocks found in the design
 Info (332143): No user constrained clock uncertainty found in the design. Calling "derive_clock_uncertainty"
 Info (332154): The derive_clock_uncertainty command did not apply clock uncertainty to any clock-to-clock transfers.
 Info (332130): Timing requirements not specified -- quality metrics such as performance may be sacrificed to reduce compilation time.
-Info (176353): Automatically promoted node CLOCK_50~input (placed in PIN P11 (CLK7p, DIFFIO_TX_RX_B20p, DIFFOUT_B20p, High_Speed)) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 6
+Info (176353): Automatically promoted node CLOCK_50~input (placed in PIN P11 (CLK7p, DIFFIO_TX_RX_B20p, DIFFOUT_B20p, High_Speed)) File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 6
     Info (176355): Automatically promoted destinations to use location or clock signal Global Clock CLKCTRL_G19
 Info (176233): Starting register packing
 Info (176235): Finished register packing
@@ -2131,14 +2131,14 @@ Info (170189): Fitter placement preparation operations beginning
 Info (170190): Fitter placement preparation operations ending: elapsed time is 00:00:00
 Info (170191): Fitter placement operations beginning
 Info (170137): Fitter placement was successful
-Info (170192): Fitter placement operations ending: elapsed time is 00:00:08
+Info (170192): Fitter placement operations ending: elapsed time is 00:00:07
 Info (170193): Fitter routing operations beginning
 Info (170195): Router estimated average interconnect usage is 2% of the available device resources
     Info (170196): Router estimated peak interconnect usage is 40% of the available device resources in the region that extends from location X45_Y22 to location X55_Y32
 Info (170199): The Fitter performed an Auto Fit compilation.  Optimizations were skipped to reduce compilation time.
     Info (170201): Optimizations that may affect the design's routability were skipped
-Info (170194): Fitter routing operations ending: elapsed time is 00:00:18
-Info (11888): Total time spent on timing analysis during the Fitter is 1.65 seconds.
+Info (170194): Fitter routing operations ending: elapsed time is 00:00:17
+Info (11888): Total time spent on timing analysis during the Fitter is 1.58 seconds.
 Info (334003): Started post-fitting delay annotation
 Info (334004): Delay annotation completed successfully
 Info (334003): Started post-fitting delay annotation
@@ -2146,93 +2146,93 @@ Info (334004): Delay annotation completed successfully
 Info (11218): Fitter post-fit operations ending: elapsed time is 00:00:02
 Warning (171167): Found invalid Fitter assignments. See the Ignored Assignments panel in the Fitter Compilation Report for more information.
 Warning (169177): 39 pins must meet Intel FPGA requirements for 3.3-, 3.0-, and 2.5-V interfaces. For more information, refer to AN 447: Interfacing MAX 10 Devices with 3.3/3.0/2.5-V LVTTL/LVCMOS I/O Systems.
-    Info (169178): Pin SW[0] uses I/O standard 3.3-V LVTTL at C10 File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 8
-    Info (169178): Pin SW[1] uses I/O standard 3.3-V LVTTL at C11 File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 8
-    Info (169178): Pin SW[2] uses I/O standard 3.3-V LVTTL at D12 File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 8
-    Info (169178): Pin SW[3] uses I/O standard 3.3-V LVTTL at C12 File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 8
-    Info (169178): Pin SW[4] uses I/O standard 3.3-V LVTTL at A12 File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 8
-    Info (169178): Pin SW[5] uses I/O standard 3.3-V LVTTL at B12 File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 8
-    Info (169178): Pin SW[6] uses I/O standard 3.3-V LVTTL at A13 File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 8
-    Info (169178): Pin SW[7] uses I/O standard 3.3-V LVTTL at A14 File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 8
-    Info (169178): Pin SW[8] uses I/O standard 3.3-V LVTTL at B14 File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 8
-    Info (169178): Pin SW[9] uses I/O standard 3.3-V LVTTL at F15 File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 8
-    Info (169178): Pin GPIO[17] uses I/O standard 3.3-V LVTTL at Y11 File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
-    Info (169178): Pin GPIO[19] uses I/O standard 3.3-V LVTTL at W11 File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
-    Info (169178): Pin GPIO[1] uses I/O standard 3.3-V LVTTL at W10 File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
-    Info (169178): Pin GPIO[2] uses I/O standard 3.3-V LVTTL at V9 File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
-    Info (169178): Pin GPIO[3] uses I/O standard 3.3-V LVTTL at W9 File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
-    Info (169178): Pin GPIO[4] uses I/O standard 3.3-V LVTTL at V8 File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
-    Info (169178): Pin GPIO[5] uses I/O standard 3.3-V LVTTL at W8 File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
-    Info (169178): Pin GPIO[6] uses I/O standard 3.3-V LVTTL at V7 File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
-    Info (169178): Pin GPIO[7] uses I/O standard 3.3-V LVTTL at W7 File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
-    Info (169178): Pin GPIO[8] uses I/O standard 3.3-V LVTTL at W6 File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
-    Info (169178): Pin GPIO[9] uses I/O standard 3.3-V LVTTL at V5 File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
-    Info (169178): Pin GPIO[10] uses I/O standard 3.3-V LVTTL at W5 File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
-    Info (169178): Pin GPIO[11] uses I/O standard 3.3-V LVTTL at AA15 File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
-    Info (169178): Pin GPIO[12] uses I/O standard 3.3-V LVTTL at AA14 File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
-    Info (169178): Pin GPIO[13] uses I/O standard 3.3-V LVTTL at W13 File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
-    Info (169178): Pin GPIO[14] uses I/O standard 3.3-V LVTTL at W12 File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
-    Info (169178): Pin GPIO[15] uses I/O standard 3.3-V LVTTL at AB13 File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
-    Info (169178): Pin GPIO[16] uses I/O standard 3.3-V LVTTL at AB12 File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 201
-    Info (169178): Pin GPIO[18] uses I/O standard 3.3-V LVTTL at AB11 File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 201
-    Info (169178): Pin GPIO[20] uses I/O standard 3.3-V LVTTL at AB10 File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 201
-    Info (169178): Pin GPIO[24] uses I/O standard 3.3-V LVTTL at AA8 File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
-    Info (169178): Pin GPIO[25] uses I/O standard 3.3-V LVTTL at Y7 File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
-    Info (169178): Pin GPIO[27] uses I/O standard 3.3-V LVTTL at Y6 File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
-    Info (169178): Pin GPIO[29] uses I/O standard 3.3-V LVTTL at Y5 File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
-    Info (169178): Pin GPIO[31] uses I/O standard 3.3-V LVTTL at Y4 File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
-    Info (169178): Pin GPIO[33] uses I/O standard 3.3-V LVTTL at Y3 File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
-    Info (169178): Pin KEY[0] uses I/O standard 3.3-V LVTTL at B8 File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 7
-    Info (169178): Pin CLOCK_50 uses I/O standard 3.3-V LVTTL at P11 File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 6
-    Info (169178): Pin KEY[1] uses I/O standard 3.3 V Schmitt Trigger at A7 File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 7
+    Info (169178): Pin SW[0] uses I/O standard 3.3-V LVTTL at C10 File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 8
+    Info (169178): Pin SW[1] uses I/O standard 3.3-V LVTTL at C11 File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 8
+    Info (169178): Pin SW[2] uses I/O standard 3.3-V LVTTL at D12 File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 8
+    Info (169178): Pin SW[3] uses I/O standard 3.3-V LVTTL at C12 File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 8
+    Info (169178): Pin SW[4] uses I/O standard 3.3-V LVTTL at A12 File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 8
+    Info (169178): Pin SW[5] uses I/O standard 3.3-V LVTTL at B12 File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 8
+    Info (169178): Pin SW[6] uses I/O standard 3.3-V LVTTL at A13 File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 8
+    Info (169178): Pin SW[7] uses I/O standard 3.3-V LVTTL at A14 File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 8
+    Info (169178): Pin SW[8] uses I/O standard 3.3-V LVTTL at B14 File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 8
+    Info (169178): Pin SW[9] uses I/O standard 3.3-V LVTTL at F15 File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 8
+    Info (169178): Pin GPIO[17] uses I/O standard 3.3-V LVTTL at Y11 File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Info (169178): Pin GPIO[19] uses I/O standard 3.3-V LVTTL at W11 File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Info (169178): Pin GPIO[1] uses I/O standard 3.3-V LVTTL at W10 File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Info (169178): Pin GPIO[2] uses I/O standard 3.3-V LVTTL at V9 File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Info (169178): Pin GPIO[3] uses I/O standard 3.3-V LVTTL at W9 File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Info (169178): Pin GPIO[4] uses I/O standard 3.3-V LVTTL at V8 File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Info (169178): Pin GPIO[5] uses I/O standard 3.3-V LVTTL at W8 File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Info (169178): Pin GPIO[6] uses I/O standard 3.3-V LVTTL at V7 File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Info (169178): Pin GPIO[7] uses I/O standard 3.3-V LVTTL at W7 File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Info (169178): Pin GPIO[8] uses I/O standard 3.3-V LVTTL at W6 File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Info (169178): Pin GPIO[9] uses I/O standard 3.3-V LVTTL at V5 File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Info (169178): Pin GPIO[10] uses I/O standard 3.3-V LVTTL at W5 File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Info (169178): Pin GPIO[11] uses I/O standard 3.3-V LVTTL at AA15 File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Info (169178): Pin GPIO[12] uses I/O standard 3.3-V LVTTL at AA14 File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Info (169178): Pin GPIO[13] uses I/O standard 3.3-V LVTTL at W13 File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Info (169178): Pin GPIO[14] uses I/O standard 3.3-V LVTTL at W12 File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Info (169178): Pin GPIO[15] uses I/O standard 3.3-V LVTTL at AB13 File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Info (169178): Pin GPIO[16] uses I/O standard 3.3-V LVTTL at AB12 File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 204
+    Info (169178): Pin GPIO[18] uses I/O standard 3.3-V LVTTL at AB11 File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 204
+    Info (169178): Pin GPIO[20] uses I/O standard 3.3-V LVTTL at AB10 File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 204
+    Info (169178): Pin GPIO[24] uses I/O standard 3.3-V LVTTL at AA8 File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Info (169178): Pin GPIO[25] uses I/O standard 3.3-V LVTTL at Y7 File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Info (169178): Pin GPIO[27] uses I/O standard 3.3-V LVTTL at Y6 File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Info (169178): Pin GPIO[29] uses I/O standard 3.3-V LVTTL at Y5 File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Info (169178): Pin GPIO[31] uses I/O standard 3.3-V LVTTL at Y4 File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Info (169178): Pin GPIO[33] uses I/O standard 3.3-V LVTTL at Y3 File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Info (169178): Pin KEY[0] uses I/O standard 3.3-V LVTTL at B8 File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 7
+    Info (169178): Pin CLOCK_50 uses I/O standard 3.3-V LVTTL at P11 File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 6
+    Info (169178): Pin KEY[1] uses I/O standard 3.3 V Schmitt Trigger at A7 File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 7
 Warning (169064): Following 36 pins have no output enable or a GND or VCC output enable - later changes to this connectivity may change fitting results
-    Info (169065): Pin GPIO[0] has a permanently disabled output enable File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
-    Info (169065): Pin GPIO[17] has a permanently disabled output enable File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
-    Info (169065): Pin GPIO[19] has a permanently disabled output enable File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
-    Info (169065): Pin GPIO[21] has a permanently disabled output enable File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
-    Info (169065): Pin GPIO[22] has a permanently disabled output enable File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
-    Info (169065): Pin GPIO[23] has a permanently disabled output enable File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
-    Info (169065): Pin GPIO[26] has a permanently disabled output enable File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
-    Info (169065): Pin GPIO[28] has a permanently disabled output enable File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
-    Info (169065): Pin GPIO[30] has a permanently disabled output enable File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
-    Info (169065): Pin GPIO[32] has a permanently disabled output enable File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
-    Info (169065): Pin GPIO[34] has a permanently disabled output enable File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
-    Info (169065): Pin GPIO[35] has a permanently disabled output enable File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
-    Info (169065): Pin GPIO[1] has a permanently enabled output enable File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
-    Info (169065): Pin GPIO[2] has a permanently disabled output enable File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
-    Info (169065): Pin GPIO[3] has a permanently enabled output enable File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
-    Info (169065): Pin GPIO[4] has a permanently disabled output enable File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
-    Info (169065): Pin GPIO[5] has a permanently enabled output enable File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
-    Info (169065): Pin GPIO[6] has a permanently disabled output enable File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
-    Info (169065): Pin GPIO[7] has a permanently enabled output enable File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
-    Info (169065): Pin GPIO[8] has a permanently disabled output enable File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
-    Info (169065): Pin GPIO[9] has a permanently enabled output enable File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
-    Info (169065): Pin GPIO[10] has a permanently disabled output enable File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
-    Info (169065): Pin GPIO[11] has a permanently enabled output enable File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
-    Info (169065): Pin GPIO[12] has a permanently disabled output enable File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
-    Info (169065): Pin GPIO[13] has a permanently enabled output enable File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
-    Info (169065): Pin GPIO[14] has a permanently disabled output enable File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
-    Info (169065): Pin GPIO[15] has a permanently enabled output enable File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
-    Info (169065): Pin GPIO[16] has a permanently enabled output enable File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 201
-    Info (169065): Pin GPIO[18] has a permanently enabled output enable File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 201
-    Info (169065): Pin GPIO[20] has a permanently enabled output enable File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 201
-    Info (169065): Pin GPIO[24] has a permanently disabled output enable File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
-    Info (169065): Pin GPIO[25] has a permanently enabled output enable File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
-    Info (169065): Pin GPIO[27] has a permanently enabled output enable File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
-    Info (169065): Pin GPIO[29] has a permanently enabled output enable File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
-    Info (169065): Pin GPIO[31] has a permanently enabled output enable File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
-    Info (169065): Pin GPIO[33] has a permanently enabled output enable File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
-Info (144001): Generated suppressed messages file /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/output_files/gumnut_with_mem.fit.smsg
+    Info (169065): Pin GPIO[0] has a permanently disabled output enable File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Info (169065): Pin GPIO[17] has a permanently disabled output enable File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Info (169065): Pin GPIO[19] has a permanently disabled output enable File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Info (169065): Pin GPIO[21] has a permanently disabled output enable File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Info (169065): Pin GPIO[22] has a permanently disabled output enable File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Info (169065): Pin GPIO[23] has a permanently disabled output enable File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Info (169065): Pin GPIO[26] has a permanently disabled output enable File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Info (169065): Pin GPIO[28] has a permanently disabled output enable File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Info (169065): Pin GPIO[30] has a permanently disabled output enable File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Info (169065): Pin GPIO[32] has a permanently disabled output enable File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Info (169065): Pin GPIO[34] has a permanently disabled output enable File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Info (169065): Pin GPIO[35] has a permanently disabled output enable File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Info (169065): Pin GPIO[1] has a permanently enabled output enable File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Info (169065): Pin GPIO[2] has a permanently disabled output enable File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Info (169065): Pin GPIO[3] has a permanently enabled output enable File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Info (169065): Pin GPIO[4] has a permanently disabled output enable File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Info (169065): Pin GPIO[5] has a permanently enabled output enable File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Info (169065): Pin GPIO[6] has a permanently disabled output enable File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Info (169065): Pin GPIO[7] has a permanently enabled output enable File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Info (169065): Pin GPIO[8] has a permanently disabled output enable File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Info (169065): Pin GPIO[9] has a permanently enabled output enable File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Info (169065): Pin GPIO[10] has a permanently disabled output enable File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Info (169065): Pin GPIO[11] has a permanently enabled output enable File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Info (169065): Pin GPIO[12] has a permanently disabled output enable File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Info (169065): Pin GPIO[13] has a permanently enabled output enable File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Info (169065): Pin GPIO[14] has a permanently disabled output enable File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Info (169065): Pin GPIO[15] has a permanently enabled output enable File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Info (169065): Pin GPIO[16] has a permanently enabled output enable File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 204
+    Info (169065): Pin GPIO[18] has a permanently enabled output enable File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 204
+    Info (169065): Pin GPIO[20] has a permanently enabled output enable File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 204
+    Info (169065): Pin GPIO[24] has a permanently disabled output enable File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Info (169065): Pin GPIO[25] has a permanently enabled output enable File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Info (169065): Pin GPIO[27] has a permanently enabled output enable File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Info (169065): Pin GPIO[29] has a permanently enabled output enable File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Info (169065): Pin GPIO[31] has a permanently enabled output enable File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Info (169065): Pin GPIO[33] has a permanently enabled output enable File: /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+Info (144001): Generated suppressed messages file /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/output_files/gumnut_with_mem.fit.smsg
 Info: Quartus Prime Fitter was successful. 0 errors, 18 warnings
-    Info: Peak virtual memory: 2327 megabytes
-    Info: Processing ended: Sun Apr 26 18:25:17 2026
-    Info: Elapsed time: 00:00:33
-    Info: Total CPU time (on all processors): 00:01:29
+    Info: Peak virtual memory: 2341 megabytes
+    Info: Processing ended: Sun Apr 26 18:56:46 2026
+    Info: Elapsed time: 00:00:31
+    Info: Total CPU time (on all processors): 00:01:20
 
 
 +----------------------------+
 ; Fitter Suppressed Messages ;
 +----------------------------+
-The suppressed messages can be found in /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/output_files/gumnut_with_mem.fit.smsg.
+The suppressed messages can be found in /home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/output_files/gumnut_with_mem.fit.smsg.
 
 

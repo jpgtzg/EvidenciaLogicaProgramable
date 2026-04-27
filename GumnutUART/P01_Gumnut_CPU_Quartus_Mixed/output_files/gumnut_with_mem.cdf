@@ -4,7 +4,7 @@ JedecChain;
 	DefaultMfr(6E);
 
 	P ActionCode(Cfg)
-		Device PartName(10M50DAF484) Path("/home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/output_files/") File("gumnut_with_mem.sof") MfrSpec(OpMask(1));
+		Device PartName(10M50DAF484) Path("/home/jpgtzg/Documents/School/EvidenciaLogicaProgramable/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/output_files/") File("gumnut_with_mem.sof") MfrSpec(OpMask(1));
 
 ChainEnd;
 
