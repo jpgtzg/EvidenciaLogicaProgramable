@@ -1,0 +1,41 @@
+LIBRARY IEEE;
+USE IEEE.STD_LOGIC_1164.ALL;
+USE IEEE.NUMERIC_STD.ALL;
+
+ENTITY bin_to_bcd IS
+    PORT(
+        bin    : IN  UNSIGNED(7 DOWNTO 0);   -- 0-255
+        bcd    : OUT UNSIGNED(15 DOWNTO 0)   -- 4 BCD digits: [15:12]=thousands, [11:8]=hundreds, [7:4]=tens, [3:0]=units
+    );
+END bin_to_bcd;
+
+ARCHITECTURE behavioral OF bin_to_bcd IS
+BEGIN
+    PROCESS(bin)
+        VARIABLE temp   : UNSIGNED(7 DOWNTO 0);
+        VARIABLE result : UNSIGNED(15 DOWNTO 0);
+        VARIABLE units, tens, hundreds, thousands : UNSIGNED(3 DOWNTO 0);
+    BEGIN
+        temp      := bin;
+        thousands := (OTHERS => '0');
+        hundreds  := (OTHERS => '0');
+        tens      := (OTHERS => '0');
+        units     := (OTHERS => '0');
+
+        -- simple successive subtraction (works fine for 0-255)
+        -- thousands
+        WHILE temp >= 100 LOOP
+            temp      := temp - 100;
+            hundreds  := hundreds + 1;
+        END LOOP;
+        -- tens
+        WHILE temp >= 10 LOOP
+            temp := temp - 10;
+            tens := tens + 1;
+        END LOOP;
+        -- units
+        units := temp(3 DOWNTO 0);
+
+        bcd <= thousands & hundreds & tens & units;
+    END PROCESS;
+END behavioral;

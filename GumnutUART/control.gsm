@@ -1,0 +1,205 @@
+          text
+          org 0x000
+          jmp main
+          data
+; input/outputs addresses
+leds:     bss 1
+display:  bss 1
+pushbtn:  bss 1
+inputs:  bss 1 ; these are the buttons/switches connected to the GPIO (PCB) pins, not the push buttons on the board
+hex_display: bss 1
+tx_flag: bss 1
+tx_data: bss 1
+rx_flag: bss 1
+rx_data: bss 1
+pcbleds : bss 1
+hexlow : bss 1 ; 2 hex displays, each number 4 bits wide, so 2 bytes needed
+
+; memory data addresses
+pastbutton : bss 1
+score: bss 1
+
+; r1 holds the current data from the buttons
+; r2 holds the pcb led status
+; r3 holds the result of the comparison between the current data and the past data to see if there is a change
+; r4 purely temporal operation register
+; r5 holds the tx data
+; r6 holds UART flags (rx, tx)
+; r7 holds the rx data
+
+          text
+          org 0x010
+main:     inp r1, inputs
+          ldm r4, pastbutton
+          xor r3, r1, r4; compares the current data with the past data to see if there is a change
+          bz main ; if there is no change, jump back to the beginning
+
+; BUTTONS!
+
+lcheck:  and r4, r3, 0x01; checks if the first bit of r3 is 1, if it is, then there is a change in the first button
+         bz rcheck ; if there is no change in the first button, check the second button
+         and r4, r1, 0x01; checks if the first button is currently pressed, if it is, then send 'A', if it is not, then send 'a'
+         bz lrel; if it is not pressed, then it is a release, jump to lrel
+         add r5, r0, 0x09
+         jsb wait_tx
+         jmp rcheck; we sent the data, we continue
+lrel:    add r5, r0, 0x0A
+         jsb wait_tx
+         jmp rcheck; we sent the data, we continue
+
+rcheck:  and r4, r3, 0x02; checks if the second bit of r3 is 1, if it is, then there is a change in the second button
+         bz fcheck ; if there is no change in the second button, check the third button
+         and r4, r1, 0x02; checks if the second button is currently pressed, if it is, then send 'B', if it is not, then send 'b'
+         bz rrel; if it is not pressed, then it is a release, jump to rrel
+         add r5, r0, 0x0B
+         jsb wait_tx
+         jmp fcheck; we sent the data, we continue
+rrel:    add r5, r0, 0x0C
+         jsb wait_tx
+         jmp fcheck; we sent the data, we continue
+
+fcheck:  and r4, r3, 0x04; checks if the third bit of r3 is 1, if it is, then there is a change in the third button
+         bz acheck ; if there is no change in the third button, check the fourth button
+         and r4, r1, 0x04; checks if the third button is currently pressed, if it is, then send 'C', if it is not, then send 'c'
+         bz frel; if it is not pressed, then it is a release, jump to frel
+         add r5, r0, 0x01
+         jsb wait_tx
+         jmp acheck; we sent the data, we continue
+frel:    add r5, r0, 0x02
+         jsb wait_tx
+         jmp acheck; we sent the data, we continue
+
+acheck:  and r4, r3, 0x08; checks if the fourth bit of r3 is 1, if it is, then there is a change in the fourth button
+         bz gfcheck ; if there is no change in the fourth button, check the fifth button
+         and r4, r1, 0x08; checks if the fourth button is currently pressed, if it is, then send 'D', if it is not, then send 'd'
+         bz arel; if it is not pressed, then it is a release, jump to arel
+         add r5, r0, 0x0D
+         jsb wait_tx
+         jmp gfcheck; we sent the data, we continue
+arel:    add r5, r0, 0x0E
+         jsb wait_tx
+         jmp gfcheck; we sent the data, we continue
+
+; GEARRSSSS
+
+gfcheck: and r4, r3, 0x10; checks if the fifth bit of r3 is 1, if it is, then there is a change in the fifth button
+         bz grcheck ; if there is no change in the fifth button, check the sixth button
+         and r4, r1, 0x10; checks if the fifth button is currently pressed, if it is, then send 'E', if it is not, then send 'e'
+         bz gfrel; if it is not pressed, then it is a release, jump to gfrel
+         add r5, r0, 0x03
+         or r2, r2, 0x01
+         out r2, pcbleds
+         jsb wait_tx
+         jmp grcheck; we sent the data, we continue
+gfrel:   add r5, r0, 0x04
+         mask r2, r2, 0x01
+         out r2, pcbleds
+         jsb wait_tx
+         jmp grcheck; we sent the data, we continue
+
+grcheck: and r4, r3, 0x20; checks if the sixth bit of r3 is 1, if it is, then there is a change in the sixth button
+         bz gncheck ; if there is no change in the sixth button, check the seventh button
+         and r4, r1, 0x20; checks if the sixth button is currently pressed, if it is, then send 'F', if it is not, then send 'f'
+         bz grrel; if it is not pressed, then it is a release, jump to grrel
+         add r5, r0, 0x05
+         or r2, r2, 0x02
+         out r2, pcbleds
+         jsb wait_tx
+         jmp gncheck; we sent the data, we continue
+grrel:   add r5, r0, 0x06
+         mask r2, r2, 0x02
+         out r2, pcbleds
+         jsb wait_tx
+         jmp gncheck; we sent the data, we continue
+
+gncheck: and r4, r3, 0x40; checks if the seventh bit of r3 is 1, if it is, then there is a change in the seventh button
+         bz rxcheck ; if there is no change in the seventh button, check the eighth button
+         and r4, r1, 0x40; checks if the seventh button is currently pressed, if it is, then send 'G', if it is not, then send 'g'
+         bz gnrel; if it is not pressed, then it is a release, jump to gnrel
+         add r5, r0, 0x07
+         or r2, r2, 0x04
+         out r2, pcbleds
+         jsb wait_tx
+         jmp rxcheck; we sent the data, we continue
+gnrel:   add r5, r0, 0x08
+         mask r2, r2, 0x04
+         out r2, pcbleds
+         jsb wait_tx
+         jmp rxcheck; we sent the data, we continue
+
+; SCORE CHECKING
+; we decided to read the value received
+; and depending on that value, it will update the score (increase/decrease)
+; that way, the value is calculated locally and showed on the hex display
+
+; 0xF0 = decrement by 1
+; 0xF1 = increment by 1
+; 0xF2 = increment by 10
+; 0xF3 = increment by 20
+; 0xF4 = decrement by 5
+
+rxcheck:  inp r6, rx_flag
+          and r6, r6, 0x01
+          bz update
+
+          inp r7, rx_data
+
+          ; we check for the possible values of rx data, to see if it is a
+          ; command (increase/decrease score) or if it is a score request (send the current score at the start of the game)
+          xor r4, r7, 0xF0
+          bz cmd_dec1
+
+          xor r4, r7, 0xF1
+          bz cmd_inc1
+
+          xor r4, r7, 0xF2
+          bz cmd_inc10
+
+          xor r4, r7, 0xF3
+          bz cmd_inc20
+
+          xor r4, r7, 0xF4
+          bz cmd_dec5
+
+          ; it was not a command, so treat it as an inital value and display it
+          stm r7, score
+          jmp display_score
+
+cmd_dec1: ldm r7, score
+          sub r7, r7, 0x01
+          stm r7, score
+          jmp display_score
+
+cmd_inc1: ldm r7, score
+          add r7, r7, 0x01
+          stm r7, score
+          jmp display_score
+
+cmd_inc10: ldm r7, score
+           add r7, r7, 0x0A
+           stm r7, score
+           jmp display_score
+
+cmd_inc20: ldm r7, score
+           add r7, r7, 0x14
+           stm r7, score
+           jmp display_score
+
+cmd_dec5: ldm r7, score
+          sub r7, r7, 0x05
+          stm r7, score
+
+update:  add r4, r0, r1; updates the past data with the current data
+         stm r4, pastbutton
+         jmp main; jump back to the beginning to wait for the next change
+
+wait_tx:  inp r6, tx_flag
+          and r6, r6, 0x01
+          bz wait_tx
+          out r5, tx_data
+          out r5, leds
+          ret
+
+display_score: ldm r7, score
+               out r7, hexlow
+               jmp update

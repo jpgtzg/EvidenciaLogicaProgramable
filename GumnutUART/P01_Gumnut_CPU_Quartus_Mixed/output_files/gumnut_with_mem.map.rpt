@@ -1,0 +1,747 @@
+Analysis & Synthesis report for gumnut_with_mem
+Sun Apr 26 18:24:43 2026
+Quartus Prime Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Parallel Compilation
+  5. Analysis & Synthesis Source Files Read
+  6. Analysis & Synthesis Resource Usage Summary
+  7. Analysis & Synthesis Resource Utilization by Entity
+  8. State Machine - |control_gumnut|gumnut_with_mem:gumnut|gumnut:core|state
+  9. Registers Removed During Synthesis
+ 10. Removed Registers Triggering Further Register Optimizations
+ 11. General Register Statistics
+ 12. Inverted Register Statistics
+ 13. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 14. Parameter Settings for User Entity Instance: uart:uart_0
+ 15. Parameter Settings for User Entity Instance: gumnut_with_mem:gumnut
+ 16. Parameter Settings for User Entity Instance: gumnut_with_mem:gumnut|gumnut:core
+ 17. Port Connectivity Checks: "gumnut_with_mem:gumnut"
+ 18. Port Connectivity Checks: "uart:uart_0"
+ 19. Post-Synthesis Netlist Statistics for Top Partition
+ 20. Elapsed Time Per Partition
+ 21. Analysis & Synthesis Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2025  Altera Corporation. All rights reserved.
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, the Altera Quartus Prime License Agreement,
+the Altera IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Altera and sold by Altera or its authorized distributors.  Please
+refer to the Altera Software License Subscription Agreements 
+on the Quartus Prime software download page.
+
+
+
++--------------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                         ;
++------------------------------------+-------------------------------------------------+
+; Analysis & Synthesis Status        ; Successful - Sun Apr 26 18:24:43 2026           ;
+; Quartus Prime Version              ; 25.1std.0 Build 1129 10/21/2025 SC Lite Edition ;
+; Revision Name                      ; gumnut_with_mem                                 ;
+; Top-level Entity Name              ; control_gumnut                                  ;
+; Family                             ; MAX 10                                          ;
+; Total logic elements               ; 4,957                                           ;
+;     Total combinational functions  ; 2,867                                           ;
+;     Dedicated logic registers      ; 2,414                                           ;
+; Total registers                    ; 2414                                            ;
+; Total pins                         ; 59                                              ;
+; Total virtual pins                 ; 0                                               ;
+; Total memory bits                  ; 0                                               ;
+; Embedded Multiplier 9-bit elements ; 0                                               ;
+; Total PLLs                         ; 0                                               ;
+; UFM blocks                         ; 0                                               ;
+; ADC blocks                         ; 0                                               ;
++------------------------------------+-------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                              ;
++------------------------------------------------------------------+--------------------+--------------------+
+; Option                                                           ; Setting            ; Default Value      ;
++------------------------------------------------------------------+--------------------+--------------------+
+; Device                                                           ; 10M50DAF484C7G     ;                    ;
+; Top-level entity name                                            ; control_gumnut     ; gumnut_with_mem    ;
+; Family name                                                      ; MAX 10             ; Cyclone V          ;
+; Use smart compilation                                            ; Off                ; Off                ;
+; Enable parallel Assembler and Timing Analyzer during compilation ; On                 ; On                 ;
+; Enable compact report table                                      ; Off                ; Off                ;
+; Restructure Multiplexers                                         ; Auto               ; Auto               ;
+; Create Debugging Nodes for IP Cores                              ; Off                ; Off                ;
+; Preserve fewer node names                                        ; On                 ; On                 ;
+; Intel FPGA IP Evaluation Mode                                    ; Enable             ; Enable             ;
+; Verilog Version                                                  ; Verilog_2001       ; Verilog_2001       ;
+; VHDL Version                                                     ; VHDL_1993          ; VHDL_1993          ;
+; State Machine Processing                                         ; Auto               ; Auto               ;
+; Safe State Machine                                               ; Off                ; Off                ;
+; Extract Verilog State Machines                                   ; On                 ; On                 ;
+; Extract VHDL State Machines                                      ; On                 ; On                 ;
+; Ignore Verilog initial constructs                                ; Off                ; Off                ;
+; Iteration limit for constant Verilog loops                       ; 5000               ; 5000               ;
+; Iteration limit for non-constant Verilog loops                   ; 250                ; 250                ;
+; Add Pass-Through Logic to Inferred RAMs                          ; On                 ; On                 ;
+; Infer RAMs from Raw Logic                                        ; On                 ; On                 ;
+; Parallel Synthesis                                               ; On                 ; On                 ;
+; DSP Block Balancing                                              ; Auto               ; Auto               ;
+; NOT Gate Push-Back                                               ; On                 ; On                 ;
+; Power-Up Don't Care                                              ; On                 ; On                 ;
+; Remove Redundant Logic Cells                                     ; Off                ; Off                ;
+; Remove Duplicate Registers                                       ; On                 ; On                 ;
+; Ignore CARRY Buffers                                             ; Off                ; Off                ;
+; Ignore CASCADE Buffers                                           ; Off                ; Off                ;
+; Ignore GLOBAL Buffers                                            ; Off                ; Off                ;
+; Ignore ROW GLOBAL Buffers                                        ; Off                ; Off                ;
+; Ignore LCELL Buffers                                             ; Off                ; Off                ;
+; Ignore SOFT Buffers                                              ; On                 ; On                 ;
+; Limit AHDL Integers to 32 Bits                                   ; Off                ; Off                ;
+; Optimization Technique                                           ; Balanced           ; Balanced           ;
+; Carry Chain Length                                               ; 70                 ; 70                 ;
+; Auto Carry Chains                                                ; On                 ; On                 ;
+; Auto Open-Drain Pins                                             ; On                 ; On                 ;
+; Perform WYSIWYG Primitive Resynthesis                            ; Off                ; Off                ;
+; Auto ROM Replacement                                             ; On                 ; On                 ;
+; Auto RAM Replacement                                             ; On                 ; On                 ;
+; Auto DSP Block Replacement                                       ; On                 ; On                 ;
+; Auto Shift Register Replacement                                  ; Auto               ; Auto               ;
+; Allow Shift Register Merging across Hierarchies                  ; Auto               ; Auto               ;
+; Auto Clock Enable Replacement                                    ; On                 ; On                 ;
+; Strict RAM Replacement                                           ; Off                ; Off                ;
+; Allow Synchronous Control Signals                                ; On                 ; On                 ;
+; Force Use of Synchronous Clear Signals                           ; Off                ; Off                ;
+; Auto RAM Block Balancing                                         ; On                 ; On                 ;
+; Auto RAM to Logic Cell Conversion                                ; Off                ; Off                ;
+; Auto Resource Sharing                                            ; Off                ; Off                ;
+; Allow Any RAM Size For Recognition                               ; Off                ; Off                ;
+; Allow Any ROM Size For Recognition                               ; Off                ; Off                ;
+; Allow Any Shift Register Size For Recognition                    ; Off                ; Off                ;
+; Use LogicLock Constraints during Resource Balancing              ; On                 ; On                 ;
+; Ignore translate_off and synthesis_off directives                ; Off                ; Off                ;
+; Timing-Driven Synthesis                                          ; On                 ; On                 ;
+; Report Parameter Settings                                        ; On                 ; On                 ;
+; Report Source Assignments                                        ; On                 ; On                 ;
+; Report Connectivity Checks                                       ; On                 ; On                 ;
+; Ignore Maximum Fan-Out Assignments                               ; Off                ; Off                ;
+; Synchronization Register Chain Length                            ; 2                  ; 2                  ;
+; Power Optimization During Synthesis                              ; Normal compilation ; Normal compilation ;
+; HDL message level                                                ; Level2             ; Level2             ;
+; Suppress Register Optimization Related Messages                  ; Off                ; Off                ;
+; Number of Removed Registers Reported in Synthesis Report         ; 5000               ; 5000               ;
+; Number of Swept Nodes Reported in Synthesis Report               ; 5000               ; 5000               ;
+; Number of Inverted Registers Reported in Synthesis Report        ; 100                ; 100                ;
+; Clock MUX Protection                                             ; On                 ; On                 ;
+; Auto Gated Clock Conversion                                      ; Off                ; Off                ;
+; Block Design Naming                                              ; Auto               ; Auto               ;
+; SDC constraint protection                                        ; Off                ; Off                ;
+; Synthesis Effort                                                 ; Auto               ; Auto               ;
+; Shift Register Replacement - Allow Asynchronous Clear Signal     ; On                 ; On                 ;
+; Pre-Mapping Resynthesis Optimization                             ; Off                ; Off                ;
+; Analysis & Synthesis Message Level                               ; Medium             ; Medium             ;
+; Disable Register Merging Across Hierarchies                      ; Auto               ; Auto               ;
+; Resource Aware Inference For Block RAM                           ; On                 ; On                 ;
++------------------------------------------------------------------+--------------------+--------------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 24          ;
+; Maximum allowed            ; 16          ;
+;                            ;             ;
+; Average used               ; 1.01        ;
+; Maximum used               ; 16          ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
+;     Processor 2            ;   0.2%      ;
+;     Processor 3            ;   0.1%      ;
+;     Processor 4            ;   0.1%      ;
+;     Processor 5            ;   0.1%      ;
+;     Processor 6            ;   0.1%      ;
+;     Processor 7            ;   0.1%      ;
+;     Processor 8            ;   0.1%      ;
+;     Processors 9-16        ;   0.1%      ;
++----------------------------+-------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                                                         ;
++----------------------------------+-----------------+------------------------------+--------------------------------------------------------------------------------------------------+---------+
+; File Name with User-Entered Path ; Used in Netlist ; File Type                    ; File Name with Absolute Path                                                                     ; Library ;
++----------------------------------+-----------------+------------------------------+--------------------------------------------------------------------------------------------------+---------+
+; inst_mem.v                       ; yes             ; User Verilog HDL File        ; /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/inst_mem.v                 ;         ;
+; gumnut-rtl_unpipelined.vhd       ; yes             ; User VHDL File               ; /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gumnut-rtl_unpipelined.vhd ;         ;
+; gumnut_with_mem-struct.vhd       ; yes             ; User VHDL File               ; /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gumnut_with_mem-struct.vhd ;         ;
+; gumnut_with_mem.vhd              ; yes             ; User VHDL File               ; /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gumnut_with_mem.vhd        ;         ;
+; gumnut_defs.vhd                  ; yes             ; User VHDL File               ; /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gumnut_defs.vhd            ;         ;
+; gumnut.vhd                       ; yes             ; User VHDL File               ; /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gumnut.vhd                 ;         ;
+; data_mem.v                       ; yes             ; User Verilog HDL File        ; /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/data_mem.v                 ;         ;
+; uart.vhd                         ; yes             ; User VHDL File               ; /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/uart.vhd                   ;         ;
+; control_gumnut.vhd               ; yes             ; User VHDL File               ; /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd         ;         ;
+; hex_display_4digit.vhd           ; yes             ; User VHDL File               ; /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/hex_display_4digit.vhd     ;         ;
+; bin_to_bcd.vhd                   ; yes             ; User VHDL File               ; /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/bin_to_bcd.vhd             ;         ;
+; gasm_data.dat                    ; yes             ; Auto-Found Unspecified File  ; /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_data.dat              ;         ;
+; gasm_text.dat                    ; yes             ; Auto-Found Unspecified File  ; /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat              ;         ;
++----------------------------------+-----------------+------------------------------+--------------------------------------------------------------------------------------------------+---------+
+
+
++--------------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary                  ;
++---------------------------------------------+----------------+
+; Resource                                    ; Usage          ;
++---------------------------------------------+----------------+
+; Estimated Total logic elements              ; 4,957          ;
+;                                             ;                ;
+; Total combinational functions               ; 2867           ;
+; Logic element usage by number of LUT inputs ;                ;
+;     -- 4 input functions                    ; 2042           ;
+;     -- 3 input functions                    ; 645            ;
+;     -- <=2 input functions                  ; 180            ;
+;                                             ;                ;
+; Logic elements by mode                      ;                ;
+;     -- normal mode                          ; 2730           ;
+;     -- arithmetic mode                      ; 137            ;
+;                                             ;                ;
+; Total registers                             ; 2414           ;
+;     -- Dedicated logic registers            ; 2414           ;
+;     -- I/O registers                        ; 0              ;
+;                                             ;                ;
+; I/O pins                                    ; 59             ;
+;                                             ;                ;
+; Embedded Multiplier 9-bit elements          ; 0              ;
+;                                             ;                ;
+; Maximum fan-out node                        ; CLOCK_50~input ;
+; Maximum fan-out                             ; 2414           ;
+; Total fan-out                               ; 17775          ;
+; Average fan-out                             ; 3.27           ;
++---------------------------------------------+----------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                                                                      ;
++---------------------------------+---------------------+---------------------------+-------------+------------+--------------+---------+-----------+------+--------------+------------+---------------------------------------------------------------+--------------------+--------------+
+; Compilation Hierarchy Node      ; Combinational ALUTs ; Dedicated Logic Registers ; Memory Bits ; UFM Blocks ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; ADC blocks ; Full Hierarchy Name                                           ; Entity Name        ; Library Name ;
++---------------------------------+---------------------+---------------------------+-------------+------------+--------------+---------+-----------+------+--------------+------------+---------------------------------------------------------------+--------------------+--------------+
+; |control_gumnut                 ; 2867 (43)           ; 2414 (30)                 ; 0           ; 0          ; 0            ; 0       ; 0         ; 59   ; 0            ; 0          ; |control_gumnut                                               ; control_gumnut     ; work         ;
+;    |bin_to_bcd:bcd_conv|        ; 182 (182)           ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |control_gumnut|bin_to_bcd:bcd_conv                           ; bin_to_bcd         ; work         ;
+;    |gumnut_with_mem:gumnut|     ; 2527 (0)            ; 2309 (0)                  ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |control_gumnut|gumnut_with_mem:gumnut                        ; gumnut_with_mem    ; work         ;
+;       |data_mem:core_data_mem|  ; 1649 (1649)         ; 2057 (2057)               ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |control_gumnut|gumnut_with_mem:gumnut|data_mem:core_data_mem ; data_mem           ; work         ;
+;       |gumnut:core|             ; 606 (606)           ; 252 (252)                 ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |control_gumnut|gumnut_with_mem:gumnut|gumnut:core            ; gumnut             ; work         ;
+;       |inst_mem:core_inst_mem|  ; 272 (272)           ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |control_gumnut|gumnut_with_mem:gumnut|inst_mem:core_inst_mem ; inst_mem           ; work         ;
+;    |hex_display_4digit:display| ; 52 (52)             ; 16 (16)                   ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |control_gumnut|hex_display_4digit:display                    ; hex_display_4digit ; work         ;
+;    |uart:uart_0|                ; 63 (63)             ; 59 (59)                   ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |control_gumnut|uart:uart_0                                   ; uart               ; work         ;
++---------------------------------+---------------------+---------------------------+-------------+------------+--------------+---------+-----------+------+--------------+------------+---------------------------------------------------------------+--------------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
+Encoding Type:  One-Hot
++----------------------------------------------------------------------------------------------------------------------------------------------------+
+; State Machine - |control_gumnut|gumnut_with_mem:gumnut|gumnut:core|state                                                                           ;
++------------------------+-----------------+------------------------+-----------------+---------------------+--------------------+-------------------+
+; Name                   ; state.int_state ; state.write_back_state ; state.mem_state ; state.execute_state ; state.decode_state ; state.fetch_state ;
++------------------------+-----------------+------------------------+-----------------+---------------------+--------------------+-------------------+
+; state.fetch_state      ; 0               ; 0                      ; 0               ; 0                   ; 0                  ; 0                 ;
+; state.decode_state     ; 0               ; 0                      ; 0               ; 0                   ; 1                  ; 1                 ;
+; state.execute_state    ; 0               ; 0                      ; 0               ; 1                   ; 0                  ; 1                 ;
+; state.mem_state        ; 0               ; 0                      ; 1               ; 0                   ; 0                  ; 1                 ;
+; state.write_back_state ; 0               ; 1                      ; 0               ; 0                   ; 0                  ; 1                 ;
+; state.int_state        ; 1               ; 0                      ; 0               ; 0                   ; 0                  ; 1                 ;
++------------------------+-----------------+------------------------+-----------------+---------------------+--------------------+-------------------+
+
+
++-----------------------------------------------------------------------------------------------------+
+; Registers Removed During Synthesis                                                                  ;
++-------------------------------------------------------+---------------------------------------------+
+; Register name                                         ; Reason for Removal                          ;
++-------------------------------------------------------+---------------------------------------------+
+; gumnut_with_mem:gumnut|gumnut:core|int_en             ; Lost fanout                                 ;
+; gumnut_with_mem:gumnut|gumnut:core|\GPR_mem:GPR[0][7] ; Stuck at GND due to stuck port data_in      ;
+; gumnut_with_mem:gumnut|gumnut:core|\GPR_mem:GPR[0][6] ; Stuck at GND due to stuck port data_in      ;
+; gumnut_with_mem:gumnut|gumnut:core|\GPR_mem:GPR[0][5] ; Stuck at GND due to stuck port data_in      ;
+; gumnut_with_mem:gumnut|gumnut:core|\GPR_mem:GPR[0][4] ; Stuck at GND due to stuck port data_in      ;
+; gumnut_with_mem:gumnut|gumnut:core|\GPR_mem:GPR[0][3] ; Stuck at GND due to stuck port data_in      ;
+; gumnut_with_mem:gumnut|gumnut:core|\GPR_mem:GPR[0][2] ; Stuck at GND due to stuck port data_in      ;
+; gumnut_with_mem:gumnut|gumnut:core|\GPR_mem:GPR[0][1] ; Stuck at GND due to stuck port data_in      ;
+; gumnut_with_mem:gumnut|gumnut:core|\GPR_mem:GPR[0][0] ; Stuck at GND due to stuck port data_in      ;
+; gumnut_with_mem:gumnut|gumnut:core|state.int_state    ; Stuck at GND due to stuck port data_in      ;
+; gumnut_with_mem:gumnut|gumnut:core|int_Z              ; Stuck at GND due to stuck port clock_enable ;
+; gumnut_with_mem:gumnut|gumnut:core|int_C              ; Stuck at GND due to stuck port clock_enable ;
+; gumnut_with_mem:gumnut|gumnut:core|int_PC[0..11]      ; Stuck at GND due to stuck port clock_enable ;
+; Total Number of Removed Registers = 24                ;                                             ;
++-------------------------------------------------------+---------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Removed Registers Triggering Further Register Optimizations                                                                                                          ;
++----------------------------------------------------+---------------------------+-------------------------------------------------------------------------------------+
+; Register name                                      ; Reason for Removal        ; Registers Removed due to This Register                                              ;
++----------------------------------------------------+---------------------------+-------------------------------------------------------------------------------------+
+; gumnut_with_mem:gumnut|gumnut:core|state.int_state ; Stuck at GND              ; gumnut_with_mem:gumnut|gumnut:core|int_Z, gumnut_with_mem:gumnut|gumnut:core|int_C, ;
+;                                                    ; due to stuck port data_in ; gumnut_with_mem:gumnut|gumnut:core|int_PC[0],                                       ;
+;                                                    ;                           ; gumnut_with_mem:gumnut|gumnut:core|int_PC[1],                                       ;
+;                                                    ;                           ; gumnut_with_mem:gumnut|gumnut:core|int_PC[2],                                       ;
+;                                                    ;                           ; gumnut_with_mem:gumnut|gumnut:core|int_PC[3],                                       ;
+;                                                    ;                           ; gumnut_with_mem:gumnut|gumnut:core|int_PC[4],                                       ;
+;                                                    ;                           ; gumnut_with_mem:gumnut|gumnut:core|int_PC[5],                                       ;
+;                                                    ;                           ; gumnut_with_mem:gumnut|gumnut:core|int_PC[6],                                       ;
+;                                                    ;                           ; gumnut_with_mem:gumnut|gumnut:core|int_PC[7],                                       ;
+;                                                    ;                           ; gumnut_with_mem:gumnut|gumnut:core|int_PC[8],                                       ;
+;                                                    ;                           ; gumnut_with_mem:gumnut|gumnut:core|int_PC[9],                                       ;
+;                                                    ;                           ; gumnut_with_mem:gumnut|gumnut:core|int_PC[10],                                      ;
+;                                                    ;                           ; gumnut_with_mem:gumnut|gumnut:core|int_PC[11]                                       ;
++----------------------------------------------------+---------------------------+-------------------------------------------------------------------------------------+
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 2414  ;
+; Number of registers using Synchronous Clear  ; 15    ;
+; Number of registers using Synchronous Load   ; 9     ;
+; Number of registers using Asynchronous Clear ; 135   ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 2209  ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++---------------------------------------------------+
+; Inverted Register Statistics                      ;
++-----------------------------------------+---------+
+; Inverted Register                       ; Fan out ;
++-----------------------------------------+---------+
+; uart:uart_0|tx_busy                     ; 3       ;
+; tx_ena_s                                ; 4       ;
+; uart:uart_0|tx                          ; 1       ;
+; uart:uart_0|tx_buffer[0]                ; 1       ;
+; uart:uart_0|tx_buffer[1]                ; 1       ;
+; uart:uart_0|tx_buffer[2]                ; 1       ;
+; uart:uart_0|tx_buffer[3]                ; 1       ;
+; uart:uart_0|tx_buffer[4]                ; 1       ;
+; uart:uart_0|tx_buffer[5]                ; 1       ;
+; uart:uart_0|tx_buffer[6]                ; 1       ;
+; uart:uart_0|tx_buffer[7]                ; 1       ;
+; uart:uart_0|tx_buffer[8]                ; 1       ;
+; uart:uart_0|tx_buffer[9]                ; 1       ;
+; Total number of inverted registers = 13 ;         ;
++-----------------------------------------+---------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                                                 ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+------------------------------------------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                                       ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+------------------------------------------------------------------+
+; 3:1                ; 4 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; Yes        ; |control_gumnut|uart:uart_0|rx_count[0]                          ;
+; 3:1                ; 2 bits    ; 4 LEs         ; 2 LEs                ; 2 LEs                  ; Yes        ; |control_gumnut|gumnut_with_mem:gumnut|gumnut:core|SP[1]         ;
+; 3:1                ; 3 bits    ; 6 LEs         ; 3 LEs                ; 3 LEs                  ; Yes        ; |control_gumnut|GPIO[20]~reg0                                    ;
+; 3:1                ; 4 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; Yes        ; |control_gumnut|uart:uart_0|tx_count[3]                          ;
+; 8:1                ; 8 bits    ; 40 LEs        ; 40 LEs               ; 0 LEs                  ; Yes        ; |control_gumnut|gumnut_with_mem:gumnut|gumnut:core|GPR_rs[7]     ;
+; 8:1                ; 8 bits    ; 40 LEs        ; 40 LEs               ; 0 LEs                  ; Yes        ; |control_gumnut|gumnut_with_mem:gumnut|gumnut:core|GPR_r2[5]     ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |control_gumnut|ledr_s[1]                                        ;
+; 6:1                ; 4 bits    ; 16 LEs        ; 4 LEs                ; 12 LEs                 ; Yes        ; |control_gumnut|uart:uart_0|os_count[1]                          ;
+; 8:1                ; 12 bits   ; 60 LEs        ; 24 LEs               ; 36 LEs                 ; Yes        ; |control_gumnut|gumnut_with_mem:gumnut|gumnut:core|PC[4]         ;
+; 257:1              ; 6 bits    ; 1026 LEs      ; 12 LEs               ; 1014 LEs               ; Yes        ; |control_gumnut|gumnut_with_mem:gumnut|gumnut:core|port_D[3]     ;
+; 3:1                ; 2 bits    ; 4 LEs         ; 2 LEs                ; 2 LEs                  ; Yes        ; |control_gumnut|uart:uart_0|tx_buffer[0]                         ;
+; 3:1                ; 7 bits    ; 14 LEs        ; 7 LEs                ; 7 LEs                  ; Yes        ; |control_gumnut|uart:uart_0|tx_buffer[8]                         ;
+; 3:1                ; 3 bits    ; 6 LEs         ; 6 LEs                ; 0 LEs                  ; No         ; |control_gumnut|gumnut_with_mem:gumnut|gumnut:core|fn            ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |control_gumnut|gumnut_with_mem:gumnut|gumnut:core|write_data    ;
+; 16:1               ; 2 bits    ; 20 LEs        ; 16 LEs               ; 4 LEs                  ; No         ; |control_gumnut|gumnut_with_mem:gumnut|gumnut:core|data_adr_o[2] ;
+; 16:1               ; 2 bits    ; 20 LEs        ; 16 LEs               ; 4 LEs                  ; No         ; |control_gumnut|gumnut_with_mem:gumnut|gumnut:core|data_adr_o[6] ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+------------------------------------------------------------------+
+
+
++----------------------------------------------------------+
+; Parameter Settings for User Entity Instance: uart:uart_0 ;
++----------------+----------+------------------------------+
+; Parameter Name ; Value    ; Type                         ;
++----------------+----------+------------------------------+
+; clk_freq       ; 50000000 ; Signed Integer               ;
+; baud_rate      ; 115200   ; Signed Integer               ;
+; os_rate        ; 16       ; Signed Integer               ;
+; d_width        ; 8        ; Signed Integer               ;
+; parity         ; 0        ; Signed Integer               ;
+; parity_eo      ; '0'      ; Enumerated                   ;
++----------------+----------+------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: gumnut_with_mem:gumnut ;
++----------------+---------------+------------------------------------+
+; Parameter Name ; Value         ; Type                               ;
++----------------+---------------+------------------------------------+
+; imem_file_name ; gasm_text.dat ; String                             ;
+; dmem_file_name ; gasm_data.dat ; String                             ;
+; debug          ; false         ; Enumerated                         ;
++----------------+---------------+------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: gumnut_with_mem:gumnut|gumnut:core ;
++----------------+-------+--------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                   ;
++----------------+-------+--------------------------------------------------------+
+; debug          ; false ; Enumerated                                             ;
++----------------+-------+--------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "gumnut_with_mem:gumnut"                                                                   ;
++------------+--------+----------+-------------------------------------------------------------------------------------+
+; Port       ; Type   ; Severity ; Details                                                                             ;
++------------+--------+----------+-------------------------------------------------------------------------------------+
+; port_ack_i ; Input  ; Info     ; Stuck at VCC                                                                        ;
+; int_req    ; Input  ; Info     ; Stuck at GND                                                                        ;
+; int_ack    ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++------------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "uart:uart_0"                                                                            ;
++----------+--------+----------+-------------------------------------------------------------------------------------+
+; Port     ; Type   ; Severity ; Details                                                                             ;
++----------+--------+----------+-------------------------------------------------------------------------------------+
+; rx_error ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++----------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++-----------------------------------------------------+
+; Post-Synthesis Netlist Statistics for Top Partition ;
++-----------------------+-----------------------------+
+; Type                  ; Count                       ;
++-----------------------+-----------------------------+
+; boundary_port         ; 59                          ;
+; cycloneiii_ff         ; 2414                        ;
+;     CLR               ; 87                          ;
+;     CLR SCLR          ; 14                          ;
+;     CLR SLD           ; 1                           ;
+;     ENA               ; 2168                        ;
+;     ENA CLR           ; 33                          ;
+;     ENA SLD           ; 8                           ;
+;     SCLR              ; 1                           ;
+;     plain             ; 102                         ;
+; cycloneiii_io_obuf    ; 36                          ;
+; cycloneiii_lcell_comb ; 2868                        ;
+;     arith             ; 137                         ;
+;         2 data inputs ; 68                          ;
+;         3 data inputs ; 69                          ;
+;     normal            ; 2731                        ;
+;         0 data inputs ; 3                           ;
+;         1 data inputs ; 8                           ;
+;         2 data inputs ; 102                         ;
+;         3 data inputs ; 576                         ;
+;         4 data inputs ; 2042                        ;
+;                       ;                             ;
+; Max LUT depth         ; 37.40                       ;
+; Average LUT depth     ; 10.24                       ;
++-----------------------+-----------------------------+
+
+
++-------------------------------+
+; Elapsed Time Per Partition    ;
++----------------+--------------+
+; Partition Name ; Elapsed Time ;
++----------------+--------------+
+; Top            ; 00:00:05     ;
++----------------+--------------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus Prime Analysis & Synthesis
+    Info: Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+    Info: Processing started: Sun Apr 26 18:24:33 2026
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off gumnut_with_mem -c gumnut_with_mem
+Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
+Info (20030): Parallel compilation is enabled and will use 16 of the 24 processors detected
+Info (12021): Found 1 design units, including 1 entities, in source file inst_mem.v
+    Info (12023): Found entity 1: inst_mem File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/inst_mem.v Line: 1
+Info (12021): Found 1 design units, including 0 entities, in source file gumnut-rtl_unpipelined.vhd
+    Info (12022): Found design unit 1: gumnut-rtl_unpipelined File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gumnut-rtl_unpipelined.vhd Line: 5
+Info (12021): Found 1 design units, including 0 entities, in source file gumnut_with_mem-struct.vhd
+    Info (12022): Found design unit 1: gumnut_with_mem-struct File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gumnut_with_mem-struct.vhd Line: 7
+Info (12021): Found 1 design units, including 1 entities, in source file gumnut_with_mem.vhd
+    Info (12023): Found entity 1: gumnut_with_mem File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gumnut_with_mem.vhd Line: 4
+Info (12021): Found 2 design units, including 0 entities, in source file gumnut_defs.vhd
+    Info (12022): Found design unit 1: gumnut_defs File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gumnut_defs.vhd Line: 4
+    Info (12022): Found design unit 2: gumnut_defs-body File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gumnut_defs.vhd Line: 85
+Info (12021): Found 1 design units, including 1 entities, in source file gumnut.vhd
+    Info (12023): Found entity 1: gumnut File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gumnut.vhd Line: 4
+Info (12021): Found 1 design units, including 1 entities, in source file data_mem.v
+    Info (12023): Found entity 1: data_mem File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/data_mem.v Line: 1
+Info (12021): Found 2 design units, including 1 entities, in source file de10lite.vhd
+    Info (12022): Found design unit 1: de10lite-Structural File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/de10lite.vhd Line: 14
+    Info (12023): Found entity 1: de10lite File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/de10lite.vhd Line: 4
+Info (12021): Found 2 design units, including 1 entities, in source file uart.vhd
+    Info (12022): Found design unit 1: uart-logic File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/uart.vhd Line: 49
+    Info (12023): Found entity 1: uart File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/uart.vhd Line: 28
+Info (12021): Found 2 design units, including 1 entities, in source file debounce.vhd
+    Info (12022): Found design unit 1: debounce-Behavior File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/debounce.vhd Line: 12
+    Info (12023): Found entity 1: debounce File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/debounce.vhd Line: 6
+Info (12021): Found 2 design units, including 1 entities, in source file hex_decoder.vhd
+    Info (12022): Found design unit 1: hex_decoder-behavioral File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/hex_decoder.vhd Line: 12
+    Info (12023): Found entity 1: hex_decoder File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/hex_decoder.vhd Line: 5
+Info (12021): Found 2 design units, including 1 entities, in source file control_gumnut.vhd
+    Info (12022): Found design unit 1: control_gumnut-Structural File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 14
+    Info (12023): Found entity 1: control_gumnut File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 4
+Info (12021): Found 2 design units, including 1 entities, in source file hex_display_4digit.vhd
+    Info (12022): Found design unit 1: hex_display_4digit-behavioral File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/hex_display_4digit.vhd Line: 27
+    Info (12023): Found entity 1: hex_display_4digit File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/hex_display_4digit.vhd Line: 5
+Info (12021): Found 2 design units, including 1 entities, in source file bin_to_bcd.vhd
+    Info (12022): Found design unit 1: bin_to_bcd-behavioral File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/bin_to_bcd.vhd Line: 12
+    Info (12023): Found entity 1: bin_to_bcd File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/bin_to_bcd.vhd Line: 5
+Info (12127): Elaborating entity "control_gumnut" for the top level hierarchy
+Warning (10036): Verilog HDL or VHDL warning at control_gumnut.vhd(93): object "int_ack" assigned a value but never read File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 93
+Warning (10036): Verilog HDL or VHDL warning at control_gumnut.vhd(99): object "rx_error_s" assigned a value but never read File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 99
+Warning (10492): VHDL Process Statement warning at control_gumnut.vhd(230): signal "port_cyc_o" is read inside the Process Statement but isn't in the Process Statement's sensitivity list File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 230
+Warning (10492): VHDL Process Statement warning at control_gumnut.vhd(230): signal "port_stb_o" is read inside the Process Statement but isn't in the Process Statement's sensitivity list File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 230
+Warning (10492): VHDL Process Statement warning at control_gumnut.vhd(230): signal "port_we_o" is read inside the Process Statement but isn't in the Process Statement's sensitivity list File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 230
+Warning (10492): VHDL Process Statement warning at control_gumnut.vhd(231): signal "port_adr_o" is read inside the Process Statement but isn't in the Process Statement's sensitivity list File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 231
+Warning (10492): VHDL Process Statement warning at control_gumnut.vhd(232): signal "KEY" is read inside the Process Statement but isn't in the Process Statement's sensitivity list File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 232
+Warning (10492): VHDL Process Statement warning at control_gumnut.vhd(233): signal "GPIO" is read inside the Process Statement but isn't in the Process Statement's sensitivity list File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 233
+Warning (10492): VHDL Process Statement warning at control_gumnut.vhd(234): signal "tx_busy_s" is read inside the Process Statement but isn't in the Process Statement's sensitivity list File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 234
+Warning (10492): VHDL Process Statement warning at control_gumnut.vhd(235): signal "rx_ready_s" is read inside the Process Statement but isn't in the Process Statement's sensitivity list File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 235
+Warning (10492): VHDL Process Statement warning at control_gumnut.vhd(236): signal "rx_data_s" is read inside the Process Statement but isn't in the Process Statement's sensitivity list File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 236
+Info (12128): Elaborating entity "uart" for hierarchy "uart:uart_0" File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 114
+Warning (10492): VHDL Process Statement warning at uart.vhd(106): signal "os_pulse" is read inside the Process Statement but isn't in the Process Statement's sensitivity list File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/uart.vhd Line: 106
+Info (12128): Elaborating entity "gumnut_with_mem" for hierarchy "gumnut_with_mem:gumnut" File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 127
+Info (12128): Elaborating entity "gumnut" for hierarchy "gumnut_with_mem:gumnut|gumnut:core" File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gumnut_with_mem-struct.vhd Line: 79
+Info (12128): Elaborating entity "inst_mem" for hierarchy "gumnut_with_mem:gumnut|inst_mem:core_inst_mem" File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gumnut_with_mem-struct.vhd Line: 105
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(1): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 1
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(17): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 17
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(18): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 18
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(19): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 19
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(20): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 20
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(21): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 21
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(22): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 22
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(23): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 23
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(24): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 24
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(26): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 26
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(27): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 27
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(29): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 29
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(30): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 30
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(31): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 31
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(32): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 32
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(33): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 33
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(34): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 34
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(36): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 36
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(37): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 37
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(39): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 39
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(40): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 40
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(41): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 41
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(42): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 42
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(43): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 43
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(44): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 44
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(46): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 46
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(47): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 47
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(49): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 49
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(50): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 50
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(51): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 51
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(52): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 52
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(53): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 53
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(54): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 54
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(56): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 56
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(57): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 57
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(59): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 59
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(60): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 60
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(61): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 61
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(62): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 62
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(63): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 63
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(64): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 64
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(66): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 66
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(67): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 67
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(68): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 68
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(69): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 69
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(71): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 71
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(72): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 72
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(73): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 73
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(74): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 74
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(75): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 75
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(76): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 76
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(77): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 77
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(78): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 78
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(80): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 80
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(81): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 81
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(82): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 82
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(83): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 83
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(85): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 85
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(86): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 86
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(87): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 87
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(88): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 88
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(89): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 89
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(90): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 90
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(91): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 91
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(92): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 92
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(94): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 94
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(95): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 95
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(96): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 96
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(97): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 97
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(99): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 99
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(100): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 100
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(101): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 101
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(102): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 102
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(103): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 103
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(104): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 104
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(105): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 105
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(106): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 106
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(107): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 107
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(108): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 108
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(109): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 109
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(110): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 110
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(111): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 111
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(112): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 112
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(113): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 113
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(114): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 114
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(115): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 115
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(116): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 116
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(117): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 117
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(118): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 118
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(119): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 119
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(121): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 121
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(122): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 122
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(123): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 123
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(125): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 125
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(126): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 126
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(127): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 127
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(129): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 129
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(130): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 130
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(131): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 131
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(133): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 133
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(134): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 134
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(135): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 135
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(137): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 137
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(138): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 138
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(139): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 139
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(140): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 140
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(141): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 141
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(142): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 142
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(143): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 143
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(144): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 144
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(145): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 145
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(146): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 146
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(147): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 147
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(148): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 148
+Warning (10230): Verilog HDL assignment warning at gasm_text.dat(149): truncated value with size 20 to match size of target (18) File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gasm_text.dat Line: 149
+Warning (10030): Net "IMem.data_a" at inst_mem.v(8) has no driver or initial value, using a default initial value '0' File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/inst_mem.v Line: 8
+Warning (10030): Net "IMem.waddr_a" at inst_mem.v(8) has no driver or initial value, using a default initial value '0' File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/inst_mem.v Line: 8
+Warning (10030): Net "IMem.we_a" at inst_mem.v(8) has no driver or initial value, using a default initial value '0' File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/inst_mem.v Line: 8
+Info (12128): Elaborating entity "data_mem" for hierarchy "gumnut_with_mem:gumnut|data_mem:core_data_mem" File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/gumnut_with_mem-struct.vhd Line: 114
+Info (12128): Elaborating entity "hex_display_4digit" for hierarchy "hex_display_4digit:display" File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 141
+Info (12128): Elaborating entity "bin_to_bcd" for hierarchy "bin_to_bcd:bcd_conv" File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 159
+Info (276014): Found 3 instances of uninferred RAM logic
+    Info (276013): RAM logic "gumnut_with_mem:gumnut|inst_mem:core_inst_mem|IMem" is uninferred because MIF is not supported for the selected family File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/inst_mem.v Line: 8
+    Info (276007): RAM logic "gumnut_with_mem:gumnut|data_mem:core_data_mem|DMem" is uninferred due to asynchronous read logic File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/data_mem.v Line: 10
+    Info (276004): RAM logic "gumnut_with_mem:gumnut|gumnut:core|\stack_mem:stack" is uninferred due to inappropriate RAM size
+Warning (13034): The following nodes have both tri-state and non-tri-state drivers
+    Warning (13035): Inserted always-enabled tri-state buffer between "GPIO[1]" and its non-tri-state driver. File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Warning (13035): Inserted always-enabled tri-state buffer between "GPIO[3]" and its non-tri-state driver. File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Warning (13035): Inserted always-enabled tri-state buffer between "GPIO[5]" and its non-tri-state driver. File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Warning (13035): Inserted always-enabled tri-state buffer between "GPIO[7]" and its non-tri-state driver. File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Warning (13035): Inserted always-enabled tri-state buffer between "GPIO[9]" and its non-tri-state driver. File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Warning (13035): Inserted always-enabled tri-state buffer between "GPIO[11]" and its non-tri-state driver. File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Warning (13035): Inserted always-enabled tri-state buffer between "GPIO[13]" and its non-tri-state driver. File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Warning (13035): Inserted always-enabled tri-state buffer between "GPIO[16]" and its non-tri-state driver. File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 201
+    Warning (13035): Inserted always-enabled tri-state buffer between "GPIO[18]" and its non-tri-state driver. File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 201
+    Warning (13035): Inserted always-enabled tri-state buffer between "GPIO[20]" and its non-tri-state driver. File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 201
+    Warning (13035): Inserted always-enabled tri-state buffer between "GPIO[25]" and its non-tri-state driver. File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Warning (13035): Inserted always-enabled tri-state buffer between "GPIO[27]" and its non-tri-state driver. File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Warning (13035): Inserted always-enabled tri-state buffer between "GPIO[29]" and its non-tri-state driver. File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Warning (13035): Inserted always-enabled tri-state buffer between "GPIO[31]" and its non-tri-state driver. File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Warning (13035): Inserted always-enabled tri-state buffer between "GPIO[33]" and its non-tri-state driver. File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+Warning (13039): The following bidirectional pins have no drivers
+    Warning (13040): bidirectional pin "GPIO[2]" has no driver File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Warning (13040): bidirectional pin "GPIO[4]" has no driver File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Warning (13040): bidirectional pin "GPIO[6]" has no driver File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Warning (13040): bidirectional pin "GPIO[8]" has no driver File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Warning (13040): bidirectional pin "GPIO[10]" has no driver File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Warning (13040): bidirectional pin "GPIO[12]" has no driver File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Warning (13040): bidirectional pin "GPIO[14]" has no driver File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Warning (13040): bidirectional pin "GPIO[24]" has no driver File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Warning (13040): bidirectional pin "GPIO[0]" has no driver File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Warning (13040): bidirectional pin "GPIO[17]" has no driver File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Warning (13040): bidirectional pin "GPIO[19]" has no driver File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Warning (13040): bidirectional pin "GPIO[21]" has no driver File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Warning (13040): bidirectional pin "GPIO[22]" has no driver File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Warning (13040): bidirectional pin "GPIO[23]" has no driver File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Warning (13040): bidirectional pin "GPIO[26]" has no driver File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Warning (13040): bidirectional pin "GPIO[28]" has no driver File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Warning (13040): bidirectional pin "GPIO[30]" has no driver File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Warning (13040): bidirectional pin "GPIO[32]" has no driver File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Warning (13040): bidirectional pin "GPIO[34]" has no driver File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Warning (13040): bidirectional pin "GPIO[35]" has no driver File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+Warning (13032): The following tri-state nodes are fed by constants
+    Warning (13033): The pin "GPIO[15]" is fed by GND File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+Info (13060): One or more bidirectional pins are fed by always enabled tri-state buffers
+    Info (13061): Fan-out of permanently enabled tri-state buffer feeding bidirectional pin "GPIO[16]" is moved to its source File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 201
+    Info (13061): Fan-out of permanently enabled tri-state buffer feeding bidirectional pin "GPIO[18]" is moved to its source File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 201
+    Info (13061): Fan-out of permanently enabled tri-state buffer feeding bidirectional pin "GPIO[20]" is moved to its source File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 201
+Info (13000): Registers with preset signals will power-up high File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/uart.vhd Line: 45
+Info (13003): DEV_CLRn pin will set, and not reset, register with preset signal due to NOT Gate Push-Back
+Warning (13009): TRI or OPNDRN buffers permanently enabled
+    Warning (13010): Node "GPIO[1]~synth" File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Warning (13010): Node "GPIO[3]~synth" File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Warning (13010): Node "GPIO[5]~synth" File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Warning (13010): Node "GPIO[7]~synth" File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Warning (13010): Node "GPIO[9]~synth" File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Warning (13010): Node "GPIO[11]~synth" File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Warning (13010): Node "GPIO[13]~synth" File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Warning (13010): Node "GPIO[16]~synth" File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 201
+    Warning (13010): Node "GPIO[18]~synth" File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 201
+    Warning (13010): Node "GPIO[20]~synth" File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 201
+    Warning (13010): Node "GPIO[25]~synth" File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Warning (13010): Node "GPIO[27]~synth" File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Warning (13010): Node "GPIO[29]~synth" File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Warning (13010): Node "GPIO[31]~synth" File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+    Warning (13010): Node "GPIO[33]~synth" File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 10
+Info (286030): Timing-Driven Synthesis is running
+Info (17049): 1 registers lost all their fanouts during netlist optimizations.
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
+Warning (21074): Design contains 10 input pin(s) that do not drive logic
+    Warning (15610): No output dependent on input pin "SW[0]" File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 8
+    Warning (15610): No output dependent on input pin "SW[1]" File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 8
+    Warning (15610): No output dependent on input pin "SW[2]" File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 8
+    Warning (15610): No output dependent on input pin "SW[3]" File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 8
+    Warning (15610): No output dependent on input pin "SW[4]" File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 8
+    Warning (15610): No output dependent on input pin "SW[5]" File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 8
+    Warning (15610): No output dependent on input pin "SW[6]" File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 8
+    Warning (15610): No output dependent on input pin "SW[7]" File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 8
+    Warning (15610): No output dependent on input pin "SW[8]" File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 8
+    Warning (15610): No output dependent on input pin "SW[9]" File: /home/jpgtzg/Documents/School/GumnutUART/P01_Gumnut_CPU_Quartus_Mixed/control_gumnut.vhd Line: 8
+Info (21057): Implemented 5186 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 13 input pins
+    Info (21059): Implemented 10 output pins
+    Info (21060): Implemented 36 bidirectional pins
+    Info (21061): Implemented 5127 logic cells
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 197 warnings
+    Info: Peak virtual memory: 740 megabytes
+    Info: Processing ended: Sun Apr 26 18:24:43 2026
+    Info: Elapsed time: 00:00:10
+    Info: Total CPU time (on all processors): 00:00:23
+
+

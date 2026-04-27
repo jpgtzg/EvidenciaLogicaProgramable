@@ -1,0 +1,25 @@
+          text
+          org 0x000
+          jmp main
+          data
+leds:     bss 1
+display:  bss 1
+pushbtn:  bss 1
+switches: bss 2
+uart_flag: bss 1
+uart_data: bss 1
+          text
+          org 0x010
+main:     inp r1, pushbtn
+          and r1, r1, 0x01
+          bz main
+wait_rel: inp r1, pushbtn
+          and r1, r1, 0x01
+          bnz wait_rel
+          inp r2, switches
+wait_tx:  inp r3, uart_flag
+          and r3, r3, 0x01
+          bz wait_tx
+          out r2, uart_data
+          out r2, leds
+          jmp main
